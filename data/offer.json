@@ -35,5 +35,5 @@
   "emailBody": "The step that fails:\n\nWhat is lost when it fails:\n\nWhat should still be true after the change:\n",
   "whatsappText": "Hola Darwin. El paso que se pierde es: ",
   "employmentLine": "I am looking for a full-time remote backend role and am available now.",
-  "proofLine": "These three systems show how I work on the backend. Each README says the limit. They are not customer production systems."
+  "proofLine": "These three systems show how I work on the backend. Each README says the limit. They are not customer production systems. The live demos run on a free plan, so the first load takes about a minute."
 }

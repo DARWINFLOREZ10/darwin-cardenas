@@ -41,30 +41,84 @@
     {
       "en": "Languages",
       "es": "Lenguajes",
-      "items": ["Python", "TypeScript", "JavaScript", "C#", "Swift", "SQL"]
+      "items": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "C#",
+        "Swift",
+        "SQL"
+      ]
     },
     {
       "en": "Backend",
       "es": "Backend",
-      "items": ["FastAPI", "Node.js", "Fastify", "Express", ".NET", "REST APIs", "OpenAPI"],
-      "itemsEs": ["FastAPI", "Node.js", "Fastify", "Express", ".NET", "APIs REST", "OpenAPI"]
+      "items": [
+        "FastAPI",
+        "Node.js",
+        "Fastify",
+        "Express",
+        ".NET",
+        "REST APIs",
+        "OpenAPI"
+      ],
+      "itemsEs": [
+        "FastAPI",
+        "Node.js",
+        "Fastify",
+        "Express",
+        ".NET",
+        "APIs REST",
+        "OpenAPI"
+      ]
     },
     {
       "en": "Data and asynchronous work",
       "es": "Datos y trabajo asíncrono",
-      "items": ["PostgreSQL", "SQL Server", "SQLite", "Redis", "Celery", "BullMQ"]
+      "items": [
+        "PostgreSQL",
+        "SQL Server",
+        "SQLite",
+        "Redis",
+        "Celery",
+        "BullMQ"
+      ]
     },
     {
       "en": "Cloud and delivery",
       "es": "Nube y entrega",
-      "items": ["Microsoft Azure", "Docker", "GitHub Actions", "JWT", "OAuth2", "RBAC", "API and integration testing"],
-      "itemsEs": ["Microsoft Azure", "Docker", "GitHub Actions", "JWT", "OAuth2", "RBAC", "pruebas de API e integración"]
+      "items": [
+        "Microsoft Azure",
+        "Docker",
+        "GitHub Actions",
+        "JWT",
+        "OAuth2",
+        "RBAC",
+        "API and integration testing"
+      ],
+      "itemsEs": [
+        "Microsoft Azure",
+        "Docker",
+        "GitHub Actions",
+        "JWT",
+        "OAuth2",
+        "RBAC",
+        "pruebas de API e integración"
+      ]
     },
     {
       "en": "Frontend",
       "es": "Frontend",
-      "items": ["React", "Next.js", "TypeScript"],
-      "itemsEs": ["React", "Next.js", "TypeScript"]
+      "items": [
+        "React",
+        "Next.js",
+        "TypeScript"
+      ],
+      "itemsEs": [
+        "React",
+        "Next.js",
+        "TypeScript"
+      ]
     }
   ],
   "education": {
@@ -92,15 +146,11 @@
       "endEs": "Actualidad",
       "bullets": [
         "Built and launched a website for an occupational health and safety company and set up its Google Ads campaigns. In 2026, Google Analytics shows about 1,100 active users and 160 visitor contacts to the client.",
-        "Built REST APIs and relational data models with Node.js, TypeScript, Python, and PostgreSQL, including authentication, authorization, and asynchronous work when the project needed it.",
-        "Built websites and web applications for small businesses, found through word of mouth. Scope and requirements are agreed directly with each client, and client details stay confidential.",
-        "My backend work from this stretch is in the three public systems below."
+        "Built REST APIs and relational data models with Node.js, TypeScript, Python, and PostgreSQL, including authentication, authorization, and asynchronous work when the project needed it."
       ],
       "bulletsEs": [
         "Construí y lancé el sitio web de una empresa de seguridad y salud en el trabajo y configuré sus campañas de Google Ads. En 2026, Google Analytics muestra unos 1.100 usuarios activos y 160 contactos de visitantes hacia el cliente.",
-        "Desarrollé APIs REST y modelos relacionales con Node.js, TypeScript, Python y PostgreSQL, con autenticación, autorización y trabajo asíncrono cuando el proyecto lo pedía.",
-        "Construí sitios y aplicaciones web para pequeños negocios, conseguidos por recomendación. El alcance y los requisitos se acuerdan directamente con cada cliente, y los detalles son confidenciales.",
-        "Mi trabajo backend de este tramo está en los tres sistemas públicos de abajo."
+        "Desarrollé APIs REST y modelos relacionales con Node.js, TypeScript, Python y PostgreSQL, con autenticación, autorización y trabajo asíncrono cuando el proyecto lo pedía."
       ]
     },
     {
@@ -138,10 +188,12 @@
       "urlLabel": "View on the App Store",
       "inResume": true,
       "en": {
-        "text": "A personal-finance iPhone app that tracks income and expenses by category and shows where your money goes. It also handles budgets, savings goals, debts, and net worth, and keeps your data on the device. Built entirely in Swift and published on the App Store."
+        "text": "A personal-finance iPhone app that tracks income and expenses by category and shows where your money goes. It also handles budgets, savings goals, debts, and net worth, and keeps your data on the device. Built entirely in Swift and published on the App Store.",
+        "short": "Personal-finance iPhone app: income and expenses by category, budgets, savings goals, debts, and net worth, with data kept on the device. Built entirely in Swift and published on the App Store."
       },
       "es": {
-        "text": "Una app de finanzas personales para iPhone que registra ingresos y gastos por categoría y muestra a dónde se va el dinero. También maneja presupuestos, metas de ahorro, deudas y patrimonio, y guarda los datos en el dispositivo. Construida completamente en Swift y publicada en la App Store."
+        "text": "Una app de finanzas personales para iPhone que registra ingresos y gastos por categoría y muestra a dónde se va el dinero. También maneja presupuestos, metas de ahorro, deudas y patrimonio, y guarda los datos en el dispositivo. Construida completamente en Swift y publicada en la App Store.",
+        "short": "App de finanzas personales para iPhone: ingresos y gastos por categoría, presupuestos, metas de ahorro, deudas y patrimonio, con los datos en el dispositivo. Hecha en Swift y publicada en la App Store."
       }
     },
     {
@@ -164,78 +216,64 @@
     {
       "name": "Alertfold",
       "repo": "https://github.com/DARWINFLOREZ10/Alertfold",
+      "demo": "https://alertfold.onrender.com/docs",
       "stack": "Python, FastAPI, SQLite, Docker",
       "en": {
         "problem": "Incident intake when the same alert arrives twice, a storm should share one open incident, and a notification cannot depend on the request staying up.",
         "design": "Per-tenant HMAC, hashed API tokens with roles, optimistic version checks, and a transactional outbox. Dead letters can be requeued by an admin. SQLite is a deliberate single-host limit.",
         "evidence": "Integration tests for dedupe, tenant isolation, HTTP 409, the 64 KiB body cap, outbox retry, and dead-letter requeue. Two ADRs for the outbox and tenant boundary, one for the SQLite limit.",
-        "bullets": [
-          "Built an incident intake API with signed webhooks, event deduplication, alert grouping, tenant-scoped access, and version-checked state transitions.",
-          "Implemented a transactional outbox with retries and dead-letter requeue, plus integration tests, Docker Compose, and architecture decision records."
-        ]
+        "line": "Incident intake API with signed webhooks, deduplication, tenant isolation, and version-checked updates. A transactional outbox retries delivery and requeues dead letters. Integration tests, Docker, and ADRs."
       },
       "es": {
         "problem": "Recepción de incidentes cuando la misma alerta llega dos veces, una ráfaga debe compartir un incidente abierto, y la notificación no puede depender de que el request siga vivo.",
         "design": "HMAC por tenant, tokens con hash y roles, versiones optimistas, y un outbox transaccional. Un admin puede reencolar un dead letter. SQLite es un límite deliberado de un solo host.",
         "evidence": "Tests de integración para deduplicación, aislamiento de tenant, HTTP 409, tope de 64 KiB, reintento del outbox y reencolado. ADRs del outbox, del límite de tenant y de SQLite.",
-        "bullets": [
-          "Desarrollé una API de incidentes con webhooks firmados, deduplicación, agrupación de alertas, acceso por organización y cambios de estado con control de versión.",
-          "Implementé un outbox transaccional con reintentos y reencolado de dead letters, más pruebas de integración, Docker Compose y registros de decisiones."
-        ]
+        "line": "API de incidentes con webhooks firmados, deduplicación, aislamiento por tenant y cambios con control de versión. Un outbox transaccional reintenta el envío y reencola dead letters. Pruebas de integración, Docker y ADRs."
       },
       "talk": "Alertfold accepts a signed alert and either attaches it to the open incident or opens one. The notification row commits in that same transaction. A worker retries delivery and, after five failures, marks the message dead. An admin can requeue it. Two responders updating the same version get a 409, not a silent overwrite. I would move it to Postgres before running more than one API process."
     },
     {
       "name": "ReleasePilot",
       "repo": "https://github.com/DARWINFLOREZ10/releasepilot",
+      "demo": "https://releasepilot-bj4q.onrender.com",
       "stack": "Next.js, TypeScript, SQLite",
       "en": {
         "problem": "A feature flag that is only a boolean does not give a team a stable cohort, an emergency off switch, or a record of who overwrote whom.",
         "design": "SHA-256 maps a subject into 10,000 buckets. Raising the rollout keeps subjects already included. enabled=false wins over the percentage. The flag update and its audit row share one transaction, and a stale version returns 409.",
         "evidence": "Tests for cohort monotonicity, the kill switch, route handlers, and the version conflict. ADRs for bucketing and for the optimistic audit.",
-        "bullets": [
-          "Built a feature-flag application with deterministic percentage rollouts, an emergency off switch, version-checked updates, and an audit trail.",
-          "Implemented a responsive operator interface, protected API routes, and tests for rollout decisions and conflicting updates."
-        ]
+        "line": "Feature-flag app with deterministic percentage rollouts, an emergency off switch, and an audit row in the same transaction as each change. A stale update returns 409. Tests for rollouts and conflicts."
       },
       "es": {
         "problem": "Un feature flag que solo es un booleano no da una cohorte estable, un apagado de emergencia, ni un registro de quién pisó a quién.",
         "design": "SHA-256 ubica al sujeto en 10.000 buckets. Subir el rollout conserva a quien ya entró. enabled=false gana sobre el porcentaje. El cambio y su fila de auditoría van en una transacción, y una versión vieja responde 409.",
         "evidence": "Tests de monotonía de la cohorte, del kill switch, de los handlers y del conflicto de versión. ADRs del bucketing y de la auditoría optimista.",
-        "bullets": [
-          "Desarrollé una aplicación de feature flags con porcentajes determinísticos, apagado de emergencia, cambios con control de versión y auditoría.",
-          "Implementé una interfaz adaptable, rutas API protegidas y pruebas para las decisiones de rollout y los cambios concurrentes."
-        ]
+        "line": "App de feature flags con rollouts porcentuales determinísticos, apagado de emergencia y auditoría en la misma transacción del cambio. Una versión vieja responde 409. Pruebas de rollout y de conflictos."
       },
       "talk": "ReleasePilot does not look up a subject in a table to decide a rollout. The bucket is a hash of salt, flag key, and subject. Moving from 25% to 40% keeps the people already inside, because their bucket does not move. Turning the flag off returns false even at 100%. If two operators save the same version, the second gets 409 and the audit still shows the first write. It is one SQLite file and one admin key. That is the limit, not a hosted flag service."
     },
     {
       "name": "Handoff",
       "repo": "https://github.com/DARWINFLOREZ10/Handoff",
+      "demo": "https://handoff-api-e29h.onrender.com/docs",
       "stack": "Python, FastAPI, PostgreSQL, Redis, Celery",
       "en": {
         "problem": "A workflow step that runs inside the request dies when the client disconnects, and a tenant header without a membership check is not tenancy.",
         "design": "Every tenant route requires a membership row. Starting a run inserts the run and its job in one commit, then a worker POSTs the step with an Idempotency-Key. Failures stay queued until the attempt budget is spent. One HTTP step, one worker process.",
         "evidence": "Integration tests: a non-member receives 403, the run and the job share one commit, a failed POST retries, and a later success is not sent twice.",
-        "bullets": [
-          "Built one workflow step that leaves the request: the run and its job commit together, and every tenant route requires a membership row.",
-          "A worker POSTs that step with an idempotency key, retries until the attempt budget is spent, and does not send a finished job again."
-        ]
+        "line": "Workflow API where a run and its job commit together, and a worker sends one idempotent HTTP step with retries. Every tenant route requires membership. Integration tests for 403, retries, and no double send."
       },
       "es": {
         "problem": "Un paso de workflow dentro del request muere si el cliente se desconecta, y un header de tenant sin fila de membresía no es tenancy.",
         "design": "Toda ruta con tenant exige una membresía. Al iniciar un run, el run y su job entran en el mismo commit. Un worker hace el POST con Idempotency-Key. El fallo sigue en cola hasta agotar los intentos. Un solo paso HTTP y un solo proceso worker.",
         "evidence": "Tests de integración: un no miembro recibe 403, el run y el job comparten un commit, un POST fallido reintenta, y un éxito posterior no se envía dos veces.",
-        "bullets": [
-          "Dejé un paso de workflow fuera del request: el run y su job se commitean juntos, y toda ruta con tenant exige una membresía.",
-          "Un worker hace el POST con una clave de idempotencia, reintenta hasta agotar el presupuesto y no vuelve a enviar un job terminado."
-        ]
+        "line": "API de workflows donde el run y su job se guardan en un mismo commit, y un worker envía un paso HTTP idempotente con reintentos. Toda ruta con tenant exige membresía. Pruebas de 403, reintentos y no duplicado."
       },
       "talk": "Handoff is the one loop I kept from a wider scaffold. Creating a run writes the run and the job together, so there is no run without work to do. The request returns while the step is still queued. The worker sends one HTTP call and the receiver can dedupe on the job id. If you are not a member of the organization, the route is 403 even if you know the tenant id. I do not claim Google OAuth, reports, or API keys. Those paths are gone."
     }
   ],
   "en": {
     "summary": "I build APIs and data-driven services with Python, TypeScript, and C#/.NET. I spent ten months on a seven-person team at CESDE and have freelanced since 2022. I published MoneyPulse, a personal-finance iOS app written entirely in Swift, and built a website for an occupational health and safety company that shows about 1,100 active users and 160 visitor contacts in 2026, per Google Analytics. I am looking for a full-time remote backend role, available immediately, working in UTC-5 with overlap on US business hours.",
+    "resumeSummary": "I build APIs and data-driven services with Python, TypeScript, and C#/.NET: ten months on a seven-person team at CESDE and freelance work since 2022. I am looking for a full-time remote backend role, available immediately, in UTC-5 with overlap on US business hours.",
     "statement": "I care about the write that happens twice, the update that loses a race, and the job that still has to finish after the response is gone.",
     "focus": [
       "API contracts, authorization, and tenant predicates on the query.",
@@ -272,6 +310,7 @@
   },
   "es": {
     "summary": "Desarrollo APIs y servicios basados en datos con Python, TypeScript y C#/.NET. Pasé diez meses en un equipo de siete personas en CESDE y trabajo como freelance desde 2022. Publiqué MoneyPulse, una app de finanzas personales para iOS escrita completamente en Swift, y construí el sitio web de una empresa de seguridad y salud en el trabajo que en 2026 muestra unos 1.100 usuarios activos y 160 contactos de visitantes, según Google Analytics. Busco un rol backend remoto de tiempo completo, con disponibilidad inmediata, en horario UTC-5 con solape con la jornada de EE.UU.",
+    "resumeSummary": "Desarrollo APIs y servicios basados en datos con Python, TypeScript y C#/.NET: diez meses en un equipo de siete personas en CESDE y trabajo freelance desde 2022. Busco un rol backend remoto de tiempo completo, con disponibilidad inmediata, en UTC-5 con solape con la jornada de EE.UU.",
     "focus": [
       "Contratos de API, autorización y predicados de tenant en la consulta.",
       "Una transacción para el estado y el trabajo que tiene que seguirlo.",

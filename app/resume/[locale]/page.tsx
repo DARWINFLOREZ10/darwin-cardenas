@@ -48,6 +48,8 @@ const labels: Record<
     skills: string;
     education: string;
     languages: string;
+    repo: string;
+    demo: string;
   }
 > = {
   en: {
@@ -60,6 +62,8 @@ const labels: Record<
     skills: "Skills",
     education: "Education",
     languages: "Languages",
+    repo: "Code",
+    demo: "Live demo",
   },
   es: {
     print: "Imprimir / Guardar PDF",
@@ -71,6 +75,8 @@ const labels: Record<
     skills: "Habilidades",
     education: "Educación",
     languages: "Idiomas",
+    repo: "Código",
+    demo: "Demo en vivo",
   },
 };
 
@@ -96,10 +102,10 @@ export default async function ResumePage({ params }: { params: Promise<Params> }
           </div>
         </div>
 
-        <header className="border-b border-black/20 pb-3">
+        <header className="border-b border-black/20 pb-2">
           <h1 className="font-serif text-[1.6rem] leading-tight tracking-tight">{identity.name}</h1>
           <p className="mt-1 text-base">{es ? identity.titleEs : identity.title}</p>
-          <p className="mt-2 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-[0.8rem] leading-5">
+          <p className="mt-2 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-[0.8rem] leading-[1.3]">
             <span>
               {identity.location} ({identity.timezone})
             </span>
@@ -132,31 +138,34 @@ export default async function ResumePage({ params }: { params: Promise<Params> }
           </p>
         </header>
 
-        <section className="mt-4">
+        <section className="mt-3">
           <h2 className="border-b border-black/15 pb-1 text-[0.7rem] font-medium tracking-[0.14em] uppercase">
             {copy.summary}
           </h2>
-          <p className="mt-2 text-[0.84rem] leading-5">{localized.summary}</p>
+          <p className="mt-1 text-[0.8rem] leading-[1.3]">{localized.resumeSummary}</p>
         </section>
 
-        <section className="mt-4">
+        <section className="mt-3">
           <h2 className="border-b border-black/15 pb-1 text-[0.7rem] font-medium tracking-[0.14em] uppercase">
             {copy.experience}
           </h2>
           {experience.map((job) => (
-            <div key={job.org} className="resume-block mt-3">
-              <div className="flex items-baseline justify-between gap-4 text-[0.84rem]">
+            <div key={job.org} className="resume-block mt-2">
+              <div className="flex items-baseline justify-between gap-4 text-[0.8rem]">
                 <p className="font-medium">
                   {es ? job.roleEs : job.role}
                   {" · "}
                   {es ? job.orgEs : job.org}
+                  <span className="font-normal">
+                    {" · "}
+                    {es ? job.locationEs : job.location}
+                  </span>
                 </p>
                 <p className="shrink-0">
                   {start(job)} — {end(job)}
                 </p>
               </div>
-              <p className="text-[0.78rem]">{es ? job.locationEs : job.location}</p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[0.84rem] leading-5">
+              <ul className="mt-1 list-disc space-y-0 pl-4 text-[0.8rem] leading-[1.3]">
                 {(es ? job.bulletsEs : job.bullets).map((bullet) => (
                   <li key={bullet}>{bullet}</li>
                 ))}
@@ -165,46 +174,42 @@ export default async function ResumePage({ params }: { params: Promise<Params> }
           ))}
         </section>
 
-        <section className="mt-4">
+        <section className="mt-3">
           <h2 className="border-b border-black/15 pb-1 text-[0.7rem] font-medium tracking-[0.14em] uppercase">
             {copy.systems}
           </h2>
           {proof
             .filter((item) => item.inResume)
             .map((item) => (
-              <div key={item.key} className="resume-block mt-3">
-                <p className="text-[0.84rem] font-medium">
-                  {item.name}
+              <div key={item.key} className="resume-block mt-2">
+                <p className="text-[0.8rem] font-medium">
+                  {item.url ? <a href={item.url}>{item.name}</a> : item.name}
                   <span className="font-normal"> · {es ? item.kindEs : item.kind}</span>
                 </p>
-                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[0.84rem] leading-5">
-                  <li>{item[locale].text}</li>
-                </ul>
+                <p className="text-[0.8rem] leading-[1.3]">{item[locale].short}</p>
               </div>
             ))}
-          {projects.map((project) => {
-            const text = project[locale];
-            return (
-              <div key={project.name} className="resume-block mt-3">
-                <p className="text-[0.84rem] font-medium">
-                  <a href={project.repo}>{project.name}</a>
-                  <span className="font-normal"> · {project.stack}</span>
-                </p>
-                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[0.84rem] leading-5">
-                  {text.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
+          {projects.map((project) => (
+            <div key={project.name} className="resume-block mt-2">
+              <p className="text-[0.8rem]">
+                <span className="font-medium">{project.name}</span>
+                {" · "}
+                {project.stack}
+                {" · "}
+                <a href={project.repo}>{copy.repo}</a>
+                {" · "}
+                <a href={project.demo}>{copy.demo}</a>
+              </p>
+              <p className="text-[0.8rem] leading-[1.3]">{project[locale].line}</p>
+            </div>
+          ))}
         </section>
 
-        <section className="mt-4">
+        <section className="mt-3">
           <h2 className="border-b border-black/15 pb-1 text-[0.7rem] font-medium tracking-[0.14em] uppercase">
             {copy.skills}
           </h2>
-          <ul className="mt-2 space-y-0.5 text-[0.84rem] leading-5">
+          <ul className="mt-1 space-y-0 text-[0.8rem] leading-[1.3]">
             {skillGroups.map((group) => (
               <li key={group.en}>
                 <span className="font-medium">{es ? group.es : group.en}: </span>
@@ -214,26 +219,26 @@ export default async function ResumePage({ params }: { params: Promise<Params> }
           </ul>
         </section>
 
-        <section className="mt-4">
-          <h2 className="border-b border-black/15 pb-1 text-[0.7rem] font-medium tracking-[0.14em] uppercase">
-            {copy.education}
-          </h2>
-          <p className="mt-2 flex items-baseline justify-between gap-4 text-[0.84rem] leading-5">
-            <span>
+        <div className="mt-3 grid grid-cols-[3fr_2fr] gap-6">
+          <section>
+            <h2 className="border-b border-black/15 pb-1 text-[0.7rem] font-medium tracking-[0.14em] uppercase">
+              {copy.education}
+            </h2>
+            <p className="mt-1 text-[0.8rem] leading-[1.3]">
               <span className="font-medium">{es ? education.es : education.en}</span>
               {" · "}
               {education.school}
-            </span>
-            <span className="shrink-0">{es ? education.datesEs : education.dates}</span>
-          </p>
-        </section>
-
-        <section className="mt-4">
-          <h2 className="border-b border-black/15 pb-1 text-[0.7rem] font-medium tracking-[0.14em] uppercase">
-            {copy.languages}
-          </h2>
-          <p className="mt-2 text-[0.84rem] leading-5">{es ? languages.es : languages.en}</p>
-        </section>
+              {" · "}
+              {es ? education.datesEs : education.dates}
+            </p>
+          </section>
+          <section>
+            <h2 className="border-b border-black/15 pb-1 text-[0.7rem] font-medium tracking-[0.14em] uppercase">
+              {copy.languages}
+            </h2>
+            <p className="mt-1 text-[0.8rem] leading-[1.3]">{es ? languages.es : languages.en}</p>
+          </section>
+        </div>
       </div>
     </article>
   );
