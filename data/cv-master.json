@@ -221,13 +221,13 @@
       "en": {
         "problem": "Incident intake when the same alert arrives twice, a storm should share one open incident, and a notification cannot depend on the request staying up.",
         "design": "Per-tenant HMAC, hashed API tokens with roles, optimistic version checks, and a transactional outbox. Dead letters can be requeued by an admin. SQLite is a deliberate single-host limit.",
-        "evidence": "Integration tests for dedupe, tenant isolation, HTTP 409, the 64 KiB body cap, outbox retry, and dead-letter requeue. Two ADRs for the outbox and tenant boundary, one for the SQLite limit.",
+        "evidence": "Integration tests for dedupe, tenant isolation, HTTP 409, the 64 KiB body cap, outbox retry, dead-letter requeue, and the health probes. Four ADRs: the outbox, the tenant boundary, the SQLite limit, and the embedded worker.",
         "line": "Incident intake API with signed webhooks, deduplication, tenant isolation, and version-checked updates. A transactional outbox retries delivery and requeues dead letters. Integration tests, Docker, and ADRs."
       },
       "es": {
         "problem": "Recepción de incidentes cuando la misma alerta llega dos veces, una ráfaga debe compartir un incidente abierto, y la notificación no puede depender de que el request siga vivo.",
         "design": "HMAC por tenant, tokens con hash y roles, versiones optimistas, y un outbox transaccional. Un admin puede reencolar un dead letter. SQLite es un límite deliberado de un solo host.",
-        "evidence": "Tests de integración para deduplicación, aislamiento de tenant, HTTP 409, tope de 64 KiB, reintento del outbox y reencolado. ADRs del outbox, del límite de tenant y de SQLite.",
+        "evidence": "Tests de integración para deduplicación, aislamiento de tenant, HTTP 409, tope de 64 KiB, reintento del outbox, reencolado y health checks. Cuatro ADRs: el outbox, el límite de tenant, SQLite y el worker embebido.",
         "line": "API de incidentes con webhooks firmados, deduplicación, aislamiento por tenant y cambios con control de versión. Un outbox transaccional reintenta el envío y reencola dead letters. Pruebas de integración, Docker y ADRs."
       },
       "talk": "Alertfold accepts a signed alert and either attaches it to the open incident or opens one. The notification row commits in that same transaction. A worker retries delivery and, after five failures, marks the message dead. An admin can requeue it. Two responders updating the same version get a 409, not a silent overwrite. I would move it to Postgres before running more than one API process."
@@ -236,20 +236,20 @@
       "name": "ReleasePilot",
       "repo": "https://github.com/DARWINFLOREZ10/releasepilot",
       "demo": "https://releasepilot-bj4q.onrender.com",
-      "stack": "Next.js, TypeScript, SQLite",
+      "stack": "Next.js, TypeScript, SQLite, Docker",
       "en": {
         "problem": "A feature flag that is only a boolean does not give a team a stable cohort, an emergency off switch, or a record of who overwrote whom.",
-        "design": "SHA-256 maps a subject into 10,000 buckets. Raising the rollout keeps subjects already included. enabled=false wins over the percentage. The flag update and its audit row share one transaction, and a stale version returns 409.",
-        "evidence": "Tests for cohort monotonicity, the kill switch, route handlers, and the version conflict. ADRs for bucketing and for the optimistic audit.",
+        "design": "SHA-256 maps a subject into 10,000 buckets. Raising the rollout keeps subjects already included. enabled=false wins over the percentage. The flag update and its audit row share one transaction, and a stale version returns 409. A separate read-only key can only evaluate.",
+        "evidence": "Tests for cohort monotonicity, the kill switch, route handlers, the version conflict, the evaluate key, the rate limit, and the health check. Five ADRs, including bucketing, the optimistic audit, and the separate evaluate key.",
         "line": "Feature-flag app with deterministic percentage rollouts, an emergency off switch, and an audit row in the same transaction as each change. A stale update returns 409. Tests for rollouts and conflicts."
       },
       "es": {
         "problem": "Un feature flag que solo es un booleano no da una cohorte estable, un apagado de emergencia, ni un registro de quién pisó a quién.",
-        "design": "SHA-256 ubica al sujeto en 10.000 buckets. Subir el rollout conserva a quien ya entró. enabled=false gana sobre el porcentaje. El cambio y su fila de auditoría van en una transacción, y una versión vieja responde 409.",
-        "evidence": "Tests de monotonía de la cohorte, del kill switch, de los handlers y del conflicto de versión. ADRs del bucketing y de la auditoría optimista.",
+        "design": "SHA-256 ubica al sujeto en 10.000 buckets. Subir el rollout conserva a quien ya entró. enabled=false gana sobre el porcentaje. El cambio y su fila de auditoría van en una transacción, y una versión vieja responde 409. Una llave aparte, de solo lectura, solo puede evaluar.",
+        "evidence": "Tests de monotonía de la cohorte, del kill switch, de los handlers, del conflicto de versión, de la llave de evaluación, del rate limit y del health check. Cinco ADRs, entre ellos el bucketing, la auditoría optimista y la llave de evaluación aparte.",
         "line": "App de feature flags con rollouts porcentuales determinísticos, apagado de emergencia y auditoría en la misma transacción del cambio. Una versión vieja responde 409. Pruebas de rollout y de conflictos."
       },
-      "talk": "ReleasePilot does not look up a subject in a table to decide a rollout. The bucket is a hash of salt, flag key, and subject. Moving from 25% to 40% keeps the people already inside, because their bucket does not move. Turning the flag off returns false even at 100%. If two operators save the same version, the second gets 409 and the audit still shows the first write. It is one SQLite file and one admin key. That is the limit, not a hosted flag service."
+      "talk": "ReleasePilot does not look up a subject in a table to decide a rollout. The bucket is a hash of salt, flag key, and subject. Moving from 25% to 40% keeps the people already inside, because their bucket does not move. Turning the flag off returns false even at 100%. If two operators save the same version, the second gets 409 and the audit still shows the first write. It is one SQLite file, one admin key, and one read-only evaluate key. That is the limit, not a hosted flag service."
     },
     {
       "name": "Handoff",
@@ -258,13 +258,13 @@
       "stack": "Python, FastAPI, PostgreSQL, Redis, Celery",
       "en": {
         "problem": "A workflow step that runs inside the request dies when the client disconnects, and a tenant header without a membership check is not tenancy.",
-        "design": "Every tenant route requires a membership row. Starting a run inserts the run and its job in one commit, then a worker POSTs the step with an Idempotency-Key. Failures stay queued until the attempt budget is spent. One HTTP step, one worker process.",
+        "design": "Every tenant route requires a membership row. Starting a run inserts the run and its job in one commit, then a worker POSTs the step with an Idempotency-Key. A failed attempt is retried, and after three attempts the job is failed. One HTTP step, one worker process.",
         "evidence": "Integration tests: a non-member receives 403, the run and the job share one commit, a failed POST retries, and a later success is not sent twice.",
         "line": "Workflow API where a run and its job commit together, and a worker sends one idempotent HTTP step with retries. Every tenant route requires membership. Integration tests for 403, retries, and no double send."
       },
       "es": {
         "problem": "Un paso de workflow dentro del request muere si el cliente se desconecta, y un header de tenant sin fila de membresía no es tenancy.",
-        "design": "Toda ruta con tenant exige una membresía. Al iniciar un run, el run y su job entran en el mismo commit. Un worker hace el POST con Idempotency-Key. El fallo sigue en cola hasta agotar los intentos. Un solo paso HTTP y un solo proceso worker.",
+        "design": "Toda ruta con tenant exige una membresía. Al iniciar un run, el run y su job entran en el mismo commit. Un worker hace el POST con Idempotency-Key. Un intento fallido se reintenta, y tras tres intentos el job queda fallido. Un solo paso HTTP y un solo proceso worker.",
         "evidence": "Tests de integración: un no miembro recibe 403, el run y el job comparten un commit, un POST fallido reintenta, y un éxito posterior no se envía dos veces.",
         "line": "API de workflows donde el run y su job se guardan en un mismo commit, y un worker envía un paso HTTP idempotente con reintentos. Toda ruta con tenant exige membresía. Pruebas de 403, reintentos y no duplicado."
       },
