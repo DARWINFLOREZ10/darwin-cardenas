@@ -131,11 +131,11 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h3 className="font-serif text-2xl">{project.name}</h3>
                   <p className="flex gap-4 text-sm">
+                    <a className="text-accent" href={project.repo}>
+                      Code
+                    </a>
                     <a className="text-accent" href={project.demo}>
                       Live demo
-                    </a>
-                    <a className="text-accent" href={project.repo}>
-                      View repository
                     </a>
                   </p>
                 </div>

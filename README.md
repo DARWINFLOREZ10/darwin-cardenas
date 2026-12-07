@@ -8,8 +8,8 @@ The page, both resumes, and Command read [`data/cv-master.json`](data/cv-master.
 
 ## Routes
 
-- `/` — the portfolio. It opens with my role and summary, then what I have shipped (MoneyPulse and a client site), my record, and the three systems as proof. The fixed-scope offers come last under "Work with me"; their price and scope live in [`data/offer.json`](data/offer.json). Each system links to its repository and its live demo on Render (free plan, so the first load takes about a minute).
-- To show the MoneyPulse link, set `url` on the `moneypulse` item in `proof` in [`data/cv-master.json`](data/cv-master.json).
+- `/` — the portfolio. It opens with my role and summary, then what I have shipped (MoneyPulse and a client site), my record, and the three systems as proof. The fixed-scope offers come last under "Work with me"; their price and scope live in [`data/offer.json`](data/offer.json). Each system links to its code first and then its live demo on Render, in the same order on the page and in both resumes (free plan, so the first load takes about a minute).
+- MoneyPulse links to its App Store page through `url` on the `moneypulse` item in `proof` in [`data/cv-master.json`](data/cv-master.json).
 - `/resume/en` and `/resume/es` — the resumes I print from the browser dialog.
 - `/command` — my private page for the Wellfound and LinkedIn text. The password is `CAREER_KIT_PASSWORD` in the environment. It is not in this repository.
 
